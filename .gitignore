@@ -1,0 +1,8 @@
+node_modules/
+dist/
+/extensions/oxfmt/assets/oxfmt/
+.DS_Store
+*.rayext
+raycast-env.d.ts
+.superpowers/
+superpowers/

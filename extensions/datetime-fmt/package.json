@@ -1,0 +1,105 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "datetime-fmt",
+  "title": "Datetime Format",
+  "description": "Convert timestamps and date strings instantly, in your timezones.",
+  "icon": "icon.png",
+  "author": "fwio",
+  "license": "MIT",
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.33.0",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Developer Tools",
+    "Productivity"
+  ],
+  "commands": [
+    {
+      "name": "convert",
+      "title": "Format Timestamp",
+      "description": "Convert Unix timestamps, ISO dates, and date strings into useful formats.",
+      "mode": "view",
+      "keywords": [
+        "date",
+        "time",
+        "epoch",
+        "unix",
+        "timezone"
+      ],
+      "arguments": [
+        {
+          "name": "input",
+          "type": "text",
+          "placeholder": "Timestamp or date (optional)",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "sectionOrder",
+      "type": "dropdown",
+      "title": "Section Order",
+      "description": "Place timestamps before or after the timezone sections. The timezone sections follow the order in Output Timezones.",
+      "default": "timestamps-first",
+      "required": false,
+      "data": [
+        {
+          "title": "Timestamps First",
+          "value": "timestamps-first"
+        },
+        {
+          "title": "Timezones First",
+          "value": "timezones-first"
+        }
+      ]
+    },
+    {
+      "name": "timezones",
+      "type": "textfield",
+      "title": "Output Timezones",
+      "description": "Comma-separated timezones, in display order. Use local for your Mac's timezone, UTC, or IANA names such as Asia/Shanghai and America/Los_Angeles.",
+      "default": "local, UTC",
+      "required": false
+    },
+    {
+      "name": "inputTimezone",
+      "type": "textfield",
+      "title": "Default Input Timezone",
+      "description": "Interpret dates without an offset in this timezone. Use local, UTC, or an IANA name. Timestamps and explicit offsets are unaffected.",
+      "default": "local",
+      "required": false
+    }
+  ],
+  "scripts": {
+    "dev": "ray develop",
+    "build": "ray build -e dist -o dist",
+    "lint": "oxlint --deny-warnings .",
+    "lint:fix": "oxlint --fix .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench": "vitest bench --run --reporter=verbose",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "check": "pnpm lint && pnpm format:check && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.11.1",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "oxfmt": "^0.77.0",
+    "oxlint": "^1.92.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.0.0 || >=26.0.0"
+  }
+}
