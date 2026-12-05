@@ -3,6 +3,7 @@ dist/
 /extensions/oxfmt/assets/oxfmt/
 .DS_Store
 *.rayext
+*.tsbuildinfo
 raycast-env.d.ts
 .superpowers/
 superpowers/
