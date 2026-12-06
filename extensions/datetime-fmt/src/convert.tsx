@@ -1,17 +1,18 @@
+import type { LaunchProps } from "@raycast/api";
 import {
   Action,
   ActionPanel,
   Color,
   Icon,
   Keyboard,
-  LaunchProps,
   List,
   getPreferenceValues,
   openExtensionPreferences,
 } from "@raycast/api";
 import { useCallback, useMemo, useState } from "react";
 
-import { formatDate, parseDate, readTimezones, resolveTimezone, type NumberFormat } from "./datetime";
+import { formatDate, parseDate, readTimezones, resolveTimezone } from "./datetime";
+import type { NumberFormat } from "./datetime";
 
 const numberFormats = [
   { value: "auto", title: "Automatic" },
@@ -31,7 +32,7 @@ function readSettings() {
       timezones: [],
       inputTimezone: "UTC",
       timezonesFirst: false,
-      error: (error as Error).message,
+      error: error instanceof Error ? error.message : String(error),
     };
   }
 }
@@ -55,7 +56,7 @@ export default function Command(props: LaunchProps<{ arguments: Arguments.Conver
         error: "",
       };
     } catch (error) {
-      return { sections: [], source: "", error: (error as Error).message };
+      return { sections: [], source: "", error: error instanceof Error ? error.message : String(error) };
     }
   }, [searchText, inputTimezone, now, settings, numberFormat]);
 

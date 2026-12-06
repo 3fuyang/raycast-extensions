@@ -17,7 +17,7 @@ export interface FormatRow {
 
 export interface FormatSection {
   title: string;
-  rows: FormatRow[];
+  rows: Array<FormatRow>;
 }
 
 const formatters = new Map<string, Intl.DateTimeFormat>();
@@ -28,15 +28,15 @@ const rfcInput =
   /^(?:(Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+)?(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{4})\s+(\d{2}:\d{2}:\d{2})\s+(GMT|UTC|[+-]\d{2}:?\d{2})$/i;
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const fullWeekdays: Record<string, string> = {
-  Sun: "Sunday",
-  Mon: "Monday",
-  Tue: "Tuesday",
-  Wed: "Wednesday",
-  Thu: "Thursday",
-  Fri: "Friday",
-  Sat: "Saturday",
-};
+const fullWeekdays = new Map([
+  ["Sun", "Sunday"],
+  ["Mon", "Monday"],
+  ["Tue", "Tuesday"],
+  ["Wed", "Wednesday"],
+  ["Thu", "Thursday"],
+  ["Fri", "Friday"],
+  ["Sat", "Saturday"],
+]);
 const DAY = 86_400_000;
 
 function formatter(timeZone: string) {
@@ -88,7 +88,9 @@ export function readTimezones(value = "local, UTC") {
 function partsAt(date: Date, timeZone: string) {
   const parts: Record<string, string> = {};
   for (const part of formatter(timeZone).formatToParts(date)) {
-    if (part.type !== "literal") parts[part.type] = part.value;
+    if (part.type !== "literal") {
+      parts[part.type] = part.value;
+    }
   }
   if (parts.timeZoneName === "GMT+00:00") {
     parts.timeZoneName = "GMT";
@@ -127,9 +129,10 @@ function inTimezone(wallTime: number, timeZone: string) {
   }
   // Probe both sides of a transition, then round-trip each candidate to detect gaps and overlaps.
   const offsets = new Set([-2, 0, 2].map((days) => offsetAt(wallTime + days * DAY, timeZone)));
-  const matches = [...offsets]
-    .map((offset) => wallTime - offset)
-    .filter((epoch) => epoch + offsetAt(epoch, timeZone) === wallTime);
+  const matches = [...offsets].flatMap((offset) => {
+    const epoch = wallTime - offset;
+    return epoch + offsetAt(epoch, timeZone) === wallTime ? [epoch] : [];
+  });
   if (matches.length === 0) {
     throw new Error(`This local time does not exist in ${timeZone} because the clocks moved forward.`);
   }
@@ -170,14 +173,18 @@ export function parseDate(
     let unit = suffix?.toLowerCase() ?? numberFormat;
     if (unit === "compact") {
       const compact = /^(\d{4})(\d{2})(\d{2})$/.exec(text);
-      if (!compact) throw new Error("Enter a compact date as eight digits (YYYYMMDD).");
+      if (!compact) {
+        throw new Error("Enter a compact date as eight digits (YYYYMMDD).");
+      }
       const [, year, month, day] = compact;
       const { date } = parseDate(`${year}-${month}-${day}`, timeZone, now);
       return { date, source: `Compact date · ${timeZone}` };
     }
-    if (unit === "auto") unit = Math.abs(Number(integer)) >= 100_000_000_000 ? "ms" : "s";
+    if (unit === "auto") {
+      unit = Math.abs(Number(integer)) >= 100_000_000_000 ? "ms" : "s";
+    }
     const precision = unit === "s" ? 3 : 0;
-    if (fraction.slice(precision).replace(/0/g, "")) {
+    if (fraction.slice(precision).replaceAll("0", "")) {
       throw new Error("Use millisecond precision: up to 3 decimal places for seconds, or whole milliseconds.");
     }
     const sign = integer.startsWith("-") ? -1n : 1n;
@@ -226,7 +233,9 @@ export function parseDate(
     const offsetHours = zone.toUpperCase() === "Z" ? 0 : Number(compact.slice(1, 3));
     const offsetMinutes = zone.toUpperCase() === "Z" ? 0 : Number(compact.slice(3, 5));
     const offsetSeconds = Number(compact.slice(5, 7));
-    if (offsetHours > 23 || offsetMinutes > 59 || offsetSeconds > 59) throw new Error("Invalid UTC offset.");
+    if (offsetHours > 23 || offsetMinutes > 59 || offsetSeconds > 59) {
+      throw new Error("Invalid UTC offset.");
+    }
     const offset = (offsetHours * 3600 + offsetMinutes * 60 + offsetSeconds) * 1000 * (zone.startsWith("-") ? -1 : 1);
     return result(wallTime - offset, `Explicit offset · ${zone.toUpperCase()}`);
   }
@@ -234,8 +243,8 @@ export function parseDate(
 }
 
 /** Builds the copyable timestamp rows and one section per timezone, in display order. */
-export function formatDate(date: Date, timezones: string[], timezonesFirst = false) {
-  const sections: FormatSection[] = [
+export function formatDate(date: Date, timezones: Array<string>, timezonesFirst = false) {
+  const sections: Array<FormatSection> = [
     {
       title: "Timestamps",
       rows: [
@@ -266,7 +275,7 @@ export function formatDate(date: Date, timezones: string[], timezonesFirst = fal
     sections.push({
       title: timeZone,
       rows: [
-        { id: `${timeZone}/date`, icon: "Calendar", label: "Date", value: day, subtitle: fullWeekdays[p.weekday] },
+        { id: `${timeZone}/date`, icon: "Calendar", label: "Date", value: day, subtitle: fullWeekdays.get(p.weekday) },
         { id: `${timeZone}/compact-date`, icon: "BarCode", label: "Compact date", value: day.replaceAll("-", "") },
         {
           id: `${timeZone}/iso`,

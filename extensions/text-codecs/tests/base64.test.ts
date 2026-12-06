@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+
 import { describe, it } from "vitest";
+
 import { decodeText, encodeText } from "../src/codecs/base64";
 
 describe.concurrent("Base64 text codec", () => {
@@ -28,7 +30,9 @@ describe.concurrent("Base64 text codec", () => {
     const text = "\uFFFF?";
     assert.equal(encodeText(text), "77+/Pw==");
     assert.equal(encodeText(text, "base64url"), "77-_Pw");
-    for (const input of ["77+/Pw", "77-_Pw", "77-_Pw==", " 77+/\r\nPw==\t"]) assert.equal(decodeText(input), text);
+    for (const input of ["77+/Pw", "77-_Pw", "77-_Pw==", " 77+/\r\nPw==\t"]) {
+      assert.equal(decodeText(input), text);
+    }
   });
 
   it("rejects invalid characters, mixed alphabets, and malformed final groups", () => {

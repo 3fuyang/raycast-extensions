@@ -18,7 +18,7 @@ export interface CodecOperation {
   run: (input: string) => string;
 }
 
-export function CodecForm({ initialInput, operations }: { initialInput?: string; operations: CodecOperation[] }) {
+export function CodecForm({ initialInput, operations }: { initialInput?: string; operations: Array<CodecOperation> }) {
   const [input, setInput] = useState(initialInput ?? "");
   const { push } = useNavigation();
 
@@ -26,13 +26,17 @@ export function CodecForm({ initialInput, operations }: { initialInput?: string;
     async ({ source, operation }: { source: string; operation: string }) => {
       try {
         const selected = operations.find((item) => item.value === operation);
-        if (!selected) throw new Error("Choose an operation.");
+        if (!selected) {
+          throw new Error("Choose an operation.");
+        }
         const result = selected.run(source);
-        if (!result.length) throw new Error("Enter some text first.");
+        if (!result.length) {
+          throw new Error("Enter some text first.");
+        }
         push(
           <Detail
             navigationTitle={selected.previewTitle}
-            markdown={result.replace(/^/gm, "    ")}
+            markdown={result.replaceAll(/^/gm, "    ")}
             actions={
               <ActionPanel>
                 <Action.CopyToClipboard title="Copy Result" content={result} />

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+
 import { describe, it } from "vitest";
+
 import { decodeUrlValue, encodeUrlValue } from "../src/codecs/url";
 
 describe.concurrent("URL text codec", () => {

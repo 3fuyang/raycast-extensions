@@ -43,6 +43,7 @@
     "postinstall": "node scripts/prepare-formatter.mjs",
     "dev": "ray develop",
     "build": "ray build -e dist -o dist",
+    "prelint": "test -f raycast-env.d.ts || pnpm build",
     "lint": "oxlint --deny-warnings .",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
@@ -53,7 +54,7 @@
   },
   "dependencies": {
     "@raycast/api": "^2.15.1",
-    "oxfmt": "0.81.0",
+    "oxfmt": "^0.81.0",
     "react": "^19.3.1"
   },
   "devDependencies": {

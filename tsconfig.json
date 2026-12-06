@@ -13,6 +13,7 @@
   },
   "files": [],
   "references": [
+    { "path": "./extensions/deepseek-one-shot" },
     { "path": "./extensions/datetime-fmt" },
     { "path": "./extensions/oxfmt" },
     { "path": "./extensions/text-codecs" }

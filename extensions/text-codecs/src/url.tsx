@@ -1,8 +1,10 @@
 import type { LaunchProps } from "@raycast/api";
-import { CodecForm, type CodecOperation } from "./codec-form";
+
+import { CodecForm } from "./codec-form";
+import type { CodecOperation } from "./codec-form";
 import { decodeUrlValue, encodeUrlValue } from "./codecs/url";
 
-const operations: CodecOperation[] = [
+const operations: Array<CodecOperation> = [
   { value: "encode", title: "Encode URL Component", previewTitle: "Encoded URL Component", run: encodeUrlValue },
   { value: "decode", title: "Decode URL Component", previewTitle: "Decoded URL Component", run: decodeUrlValue },
   {

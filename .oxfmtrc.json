@@ -1,10 +1,12 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "printWidth": 120,
+  "sortImports": true,
   "sortPackageJson": false,
   "ignorePatterns": [
     "**/node_modules/**",
     "**/dist/**",
+    "**/.raycast-build-*/**",
     "**/assets/oxfmt/**",
     "**/raycast-env.d.ts",
     "**/pnpm-lock.yaml"

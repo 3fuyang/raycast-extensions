@@ -9,7 +9,7 @@ export function encodeText(text: string, alphabet: Alphabet = "base64") {
 
 /** Accepts either alphabet, optional padding, and ASCII whitespace around or within the input. */
 export function decodeText(input: string) {
-  const encoded = input.replace(/[\t\n\f\r ]/g, "");
+  const encoded = input.replaceAll(/[\t\n\f\r ]/g, "");
   const standard = encoded.replaceAll("-", "+").replaceAll("_", "/");
   const bytes = Buffer.from(standard, "base64");
 
@@ -19,6 +19,8 @@ export function decodeText(input: string) {
   if (mixedAlphabets || (standard !== padded && standard !== padded.replace(/=+$/, ""))) {
     throw new Error("Invalid Base64. Check the alphabet and padding.");
   }
-  if (!isUtf8(bytes)) throw new Error("The decoded data contains binary bytes that cannot be displayed as UTF-8 text.");
+  if (!isUtf8(bytes)) {
+    throw new Error("The decoded data contains binary bytes that cannot be displayed as UTF-8 text.");
+  }
   return bytes.toString("utf8");
 }

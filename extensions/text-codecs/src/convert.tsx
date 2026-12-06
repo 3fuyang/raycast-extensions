@@ -1,8 +1,10 @@
 import type { LaunchProps } from "@raycast/api";
-import { CodecForm, type CodecOperation } from "./codec-form";
+
+import { CodecForm } from "./codec-form";
+import type { CodecOperation } from "./codec-form";
 import { decodeText, encodeText } from "./codecs/base64";
 
-const operations: CodecOperation[] = [
+const operations: Array<CodecOperation> = [
   { value: "base64", title: "Encode to Base64", previewTitle: "Base64", run: encodeText },
   { value: "decode", title: "Decode to Text", previewTitle: "Decoded Text", run: decodeText },
   {

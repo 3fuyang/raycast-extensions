@@ -1,5 +1,7 @@
 import { expect, it } from "vitest";
-import { formatDate, parseDate, type FormatSection } from "../src/datetime";
+
+import { formatDate, parseDate } from "../src/datetime";
+import type { FormatSection } from "../src/datetime";
 
 const timezones = ["Asia/Singapore", "UTC", "America/Los_Angeles"];
 const inputs = [
@@ -12,7 +14,7 @@ const parse = parseDate;
 const format = formatDate;
 
 it("parse and format in three timezones", async ({ bench }) => {
-  let result: FormatSection[] = [];
+  let result: Array<FormatSection> = [];
 
   await bench.compare(
     ...inputs.map(([name, input]) =>

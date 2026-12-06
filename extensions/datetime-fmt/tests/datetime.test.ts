@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+
 import { describe, it } from "vitest";
+
 import { formatDate, parseDate, readTimezones, resolveTimezone } from "../src/datetime";
 
 const iso = (input: string, zone = "UTC") => parseDate(input, zone).date.toISOString();
@@ -142,8 +144,8 @@ describe.concurrent("datetime", () => {
       assert.equal(iso(section.rows[3].value, section.title), date.toISOString());
     }
     assert.equal(formatDate(new Date(-1), ["UTC"])[0].rows[0].value, "-1");
-    assert.equal(formatDate(new Date(1700000000499), ["UTC"])[0].rows[0].value, "1700000000");
-    assert.equal(formatDate(new Date(1700000000500), ["UTC"])[0].rows[0].value, "1700000000");
+    assert.equal(formatDate(new Date(1_700_000_000_499), ["UTC"])[0].rows[0].value, "1700000000");
+    assert.equal(formatDate(new Date(1_700_000_000_500), ["UTC"])[0].rows[0].value, "1700000000");
     assert.equal(formatDate(new Date(-501), ["UTC"])[0].rows[0].value, "-1");
     assert.equal(formatDate(new Date(-500), ["UTC"])[0].rows[0].value, "-1");
     assert.equal(formatDate(new Date("2026-12-05T23:59:59.999Z"), ["UTC"])[0].rows[0].value, "1796515199");

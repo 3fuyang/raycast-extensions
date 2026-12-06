@@ -6,14 +6,15 @@ import {
   Form,
   getSelectedText,
   Icon,
-  type LaunchProps,
   showToast,
   Toast,
   useNavigation,
 } from "@raycast/api";
+import type { LaunchProps } from "@raycast/api";
 import { useCallback, useRef, useState } from "react";
 
-import { formatSnippet, LANGUAGES, type Language } from "./formatter";
+import { formatSnippet, LANGUAGES } from "./formatter";
+import type { Language } from "./formatter";
 
 export default function Command(props: LaunchProps<{ arguments: Arguments.FormatText }>) {
   const [text, setText] = useState(props.arguments.input ?? "");
@@ -23,7 +24,9 @@ export default function Command(props: LaunchProps<{ arguments: Arguments.Format
 
   const preview = useCallback(
     async ({ language, source }: { language: Language; source: string }) => {
-      if (previewInFlight.current) return;
+      if (previewInFlight.current) {
+        return;
+      }
 
       previewInFlight.current = true;
       setIsFormatting(true);
@@ -32,7 +35,7 @@ export default function Command(props: LaunchProps<{ arguments: Arguments.Format
         push(
           <Detail
             navigationTitle={`Formatted ${LANGUAGES[language]}`}
-            markdown={formatted.replace(/^/gm, "    ")}
+            markdown={formatted.replaceAll(/^/gm, "    ")}
             actions={
               <ActionPanel>
                 <Action.CopyToClipboard title="Copy Formatted Text" content={formatted} />
